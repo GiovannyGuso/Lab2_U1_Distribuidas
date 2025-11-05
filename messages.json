@@ -1,0 +1,20 @@
+{
+  "rooms": {
+    "general": [],
+    "sala1": [
+      {
+        "from": "Francisco",
+        "text": "hola",
+        "ts": 1762308406263,
+        "type": "room"
+      },
+      {
+        "from": "Giovanny",
+        "text": "que tal como esta tu dia?",
+        "ts": 1762308429246,
+        "type": "room"
+      }
+    ]
+  },
+  "dms": []
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Chat Realtime | Salas + DM</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">💬</span>
+      <strong>Realtime Chat</strong>
+      <span class="dot">•</span>
+      <span class="room-now" id="room-name">—</span>
+    </div>
+
+    <div class="actions">
+      <button id="theme-toggle" class="icon-btn" title="Cambiar tema" aria-label="Cambiar tema">🌓</button>
+      <div class="me">
+        <span class="you-avatar" id="you-avatar"></span>
+        <span class="you-name" id="you-name">—</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Salas</h3>
+        </div>
+        <div class="row join-room">
+          <input id="room-input" placeholder="general, equipo1..." />
+          <button id="room-join" class="btn">Unirme</button>
+        </div>
+        <p class="hint">Sugerencias: <code>general</code>, <code>equipo1</code>, <code>soporte</code>.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Usuarios en sala</h3>
+        </div>
+        <ul id="user-list" class="user-list"></ul>
+        <p class="hint">Clic en un usuario para enviar DM.</p>
+      </div>
+    </aside>
+
+    <main class="chat">
+      <div id="messages-wrap">
+        <div id="messages" aria-live="polite"></div>
+        <button id="scroll-bottom" class="scroll-bottom" hidden>↓ Nuevos mensajes</button>
+      </div>
+      <div id="typing" class="typing"></div>
+
+      <form id="form" autocomplete="off" class="composer">
+        <button class="icon-btn" type="button" id="sidebar-toggle" title="Mostrar/ocultar panel">☰</button>
+        <input id="input" placeholder="Escribe en #sala o usa DM..." />
+        <button id="send" type="submit" class="btn primary">Enviar</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Modal nombre -->
+  <dialog id="name-dialog">
+    <form method="dialog" id="name-form">
+      <h3>Ingresa tu nombre</h3>
+      <input id="name-input" placeholder="Tu nombre" required />
+      <div class="row">
+        <button value="cancel">Cancelar</button>
+        <button id="name-ok" value="ok">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal DM -->
+  <dialog id="dm-dialog">
+    <form method="dialog" id="dm-form">
+      <h3>Mensaje privado a <span id="dm-target-name">—</span></h3>
+      <textarea id="dm-text" rows="3" placeholder="Escribe tu mensaje privado..."></textarea>
+      <div class="row">
+        <button value="cancel">Cerrar</button>
+        <button id="dm-send" value="ok">Enviar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./client.js"></script>
+</body>
+</html>
